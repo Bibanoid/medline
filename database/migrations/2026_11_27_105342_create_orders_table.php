@@ -11,16 +11,18 @@ return new class extends Migration
      */
     public function up(): void
     {
-        Schema::create('passkeys', function (Blueprint $table) {
+        Schema::create('orders', function (Blueprint $table) {
             $table->id();
             $table->foreignId('user_id')->constrained()->cascadeOnDelete();
-            $table->string('name');
-            $table->string('credential_id')->unique();
-            $table->json('credential');
-            $table->timestamp('last_used_at')->nullable();
-            $table->timestamps();
+            $table->foreignId('status_id')->constrained()->restrictOnDelete();
+            $table->string('specialization');
+            $table->string('doctor');
+            $table->date('date');
+            $table->time('time');
+            $table->text('reason');
+            $table->string('payment');
 
-            $table->index('user_id');
+            $table->timestamps();
         });
     }
 
@@ -29,6 +31,6 @@ return new class extends Migration
      */
     public function down(): void
     {
-        Schema::dropIfExists('passkeys');
+        Schema::dropIfExists('orders');
     }
 };
